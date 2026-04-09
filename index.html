@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zeenat Naz - Healthcare Professional Portfolio</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #0f4c75;
+            border-radius: 5px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* HEADER */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: linear-gradient(135deg, #0f4c75 0%, #3282b8 100%);
+            box-shadow: 0 2px 20px rgba(15, 76, 117, 0.2);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            font-family: 'Playfair Display', serif;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo i {
+            font-size: 2rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        nav ul {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: white;
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: #00a8e8;
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text {
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #0f4c75 0%, #3282b8 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #0f4c75 0%, #3282b8 50%, #00a8e8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #0f4c75;
+            margin-bottom: 1rem;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0f4c75 0%, #3282b8 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(15, 76, 117, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #0f4c75;
+            border: 2px solid #0f4c75;
+        }
+
+        .btn-secondary:hover {
+            background: #0f4c75;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .hero-visual {
+            position: relative;
+            height: 400px;
+            animation: slideInRight 0.8s ease-out;
+        }
+
+        .floating-card {
+            position: absolute;
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .card-1 { top: 20px; left: 20px; }
+        .card-2 { top: 150px; right: 30px; animation-delay: 0.5s; }
+        .card-3 { bottom: 50px; left: 80px; animation-delay: 1s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .floating-card span {
+            display: block;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #0f4c75;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .floating-card p {
+            color: #555;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .medical-animation {
+            position: absolute;
+            bottom: 50px;
+            right: 50px;
+            font-size: 4rem;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 5rem 20px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #0f4c75;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #0f4c75, #3282b8);
+            border-radius: 2px;
+        }
+
+        /* ABOUT */
+        #about {
+            background: white;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .highlight-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #f0f8ff 0%, #f5f7ff 100%);
+            border-radius: 12px;
+            border-left: 4px solid #0f4c75;
+            transition: all 0.3s ease;
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 20px rgba(15, 76, 117, 0.1);
+        }
+
+        .highlight-item i {
+            font-size: 1.8rem;
+            color: #0f4c75;
+            min-width: 50px;
+        }
+
+        .highlight-item h4 {
+            color: #0f4c75;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight-item p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid #e9ecef;
+            margin-top: 2rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            display: block;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #0f4c75;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .stat-label {
+            display: block;
+            color: #666;
+            font-size: 0.95rem;
+            margin-top: 0.5rem;
+        }
+
+        /* EXPERIENCE */
+        #experience {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+        }
+
+        .experience-timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .experience-timeline::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, #0f4c75 0%, #3282b8 50%, #00a8e8 100%);
+        }
+
+        .experience-card {
+            position: relative;
+            margin-bottom: 2rem;
+            padding-left: 80px;
+        }
+
+        .timeline-marker {
+            position: absolute;
+            left: 0;
+            top: 20px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #0f4c75 0%, #3282b8 100%);
+            border-radius: 50%;
+            border: 4px solid white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 0 4px rgba(15, 76, 117, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .experience-card:hover .timeline-marker {
+            transform: scale(1.2);
+            box-shadow: 0 0 0 8px rgba(15, 76, 117, 0.2);
+        }
+
+        .card-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .experience-card:hover .card-content {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(15, 76, 117, 0.15);
+        }
+
+        .card-header h3 {
+            font-size: 1.4rem;
+            color: #0f4c75;
+            margin-bottom: 0.5rem;
+        }
+
+        .company {
+            display: block;
+            color: #666;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .card-meta {
+            display: flex;
+            gap: 2rem;
+            margin: 1.5rem 0;
+            font-size: 0.9rem;
+            color: #666;
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 1.5rem;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .meta-item i {
+            color: #0f4c75;
+        }
+
+        .description-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .description-list li {
+            padding-left: 1.5rem;
+            margin-bottom: 0.8rem;
+            color: #555;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        .description-list li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #0f4c75;
+            font-weight: bold;
+        }
+
+        /* EDUCATION */
+        #education {
+            background: white;
+        }
+
+        .education-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .education-section h3 {
+            font-size: 1.5rem;
+            color: #0f4c75;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .degrees-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .degree-card {
+            display: flex;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #f0f8ff 0%, #f5f7ff 100%);
+            border-radius: 12px;
+            border-left: 4px solid #0f4c75;
+            transition: all 0.3s ease;
+        }
+
+        .degree-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 20px rgba(15, 76, 117, 0.1);
+        }
+
+        .degree-icon {
+            font-size: 2.5rem;
+            min-width: 60px;
+        }
+
+        .degree-content h4 {
+            color: #0f4c75;
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .institution {
+            color: #666;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .description {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .period {
+            display: inline-block;
+            background: linear-gradient(135deg, #0f4c75 0%, #3282b8 100%);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .certificates-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .certificate-card {
+            background: linear-gradient(135deg, #ecf0f1 0%, #f5f7fa 100%);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border-top: 3px solid #00a8e8;
+        }
+
+        .certificate-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(15, 76, 117, 0.15);
+            border-top-color: #0f4c75;
+        }
+
+        .cert-icon {
+            font-size: 2rem;
+            color: #0f4c75;
+            margin-bottom: 0.5rem;
+        }
+
+        .certificate-card h4 {
+            color: #0f4c75;
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .certificate-card p {
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        /* SKILLS */
+        #skills {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-top: 3px solid #0f4c75;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(15, 76, 117, 0.15);
+        }
+
+        .skill-category h3 {
+            color: #0f4c75;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .skills-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .skills-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.8rem 0;
+            color: #555;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .skills-list li:hover {
+            color: #0f4c75;
+            transform: translateX(5px);
+        }
+
+        .skill-icon {
+            color: #00a8e8;
+            font-size: 1.1rem;
+        }
+
+        /* ACHIEVEMENTS */
+        #achievements {
+            background: white;
+        }
+
+        .achievements-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .achievement-card {
+            background: linear-gradient(135deg, #f0f8ff 0%, #f5f7ff 100%);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(15, 76, 117, 0.15);
+            border-color: #0f4c75;
+        }
+
+        .achievement-icon {
+            font-size: 2.5rem;
+            color: #0f4c75;
+            margin-bottom: 1rem;
+        }
+
+        .achievement-card h3 {
+            color: #0f4c75;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .achievement-card p {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .experiences-section {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+            padding: 2rem;
+            border-radius: 12px;
+            border-left: 4px solid #0f4c75;
+        }
+
+        .experiences-title {
+            color: #0f4c75;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .experiences-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .experiences-list li {
+            padding: 1rem 0;
+            color: #555;
+            line-height: 1.6;
+            border-bottom: 1px solid rgba(15, 76, 117, 0.1);
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .experiences-list li:last-child {
+            border-bottom: none;
+        }
+
+        .experiences-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #00a8e8;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* CONTACT */
+        #contact {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info {
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .info-item {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .info-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(15, 76, 117, 0.15);
+        }
+
+        .info-icon {
+            font-size: 2rem;
+            color: #0f4c75;
+            min-width: 50px;
+        }
+
+        .info-item h4 {
+            color: #0f4c75;
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .info-item p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .social-links {
+            margin-top: 2rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, #0f4c75 0%, #3282b8 100%);
+            border-radius: 12px;
+            color: white;
+        }
+
+        .social-links h4 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            background: white;
+            color: #0f4c75;
+            transform: translateY(-5px);
+        }
+
+        .contact-form {
+            animation: slideInRight 0.8s ease-out;
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: #0f4c75;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #0f4c75;
+            box-shadow: 0 0 0 3px rgba(15, 76, 117, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: linear-gradient(135deg, #0f4c75 0%, #3282b8 100%);
+            color: white;
+            padding: 3rem 20px 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            color: #00a8e8;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .footer-section p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+            font-size: 0.9rem;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #00a8e8;
+        }
+
+        .footer-divider {
+            height: 1px;
+            background: rgba(255, 255, 255, 0.2);
+            margin-bottom: 2rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-bottom p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            margin: 0.5rem 0;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-visual {
+                display: none;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .education-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .achievements-content {
+                grid-template-columns: 1fr;
+            }
+
+            .achievements-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .certificates-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .experience-timeline::before {
+                left: 15px;
+            }
+
+            .timeline-marker {
+                left: -15px;
+                width: 50px;
+                height: 50px;
+            }
+
+            .experience-card {
+                padding-left: 60px;
+            }
+
+            .card-meta {
+                flex-direction: column;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-stethoscope"></i>
+                <span>Zeenat Naz</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#education">Education</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#achievements">Achievements</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="hero-badge">Welcome to my portfolio</div>
+                <h1 class="hero-title">Hi, I'm <span class="gradient-text">Zeenat Naz</span></h1>
+                <p class="hero-subtitle">Healthcare Professional & Nursing Specialist</p>
+                <p class="hero-description">
+                    Dedicated to enhancing maternal and newborn care through clinical mentoring, 
+                    quality improvement initiatives, and capacity building programs.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+                        <i class="fas fa-arrow-right"></i> Get In Touch
+                    </button>
+                    <button class="btn btn-secondary">
+                        <i class="fas fa-download"></i> Download CV
+                    </button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-card card-1">
+                    <span>3+</span>
+                    <p>Years in Healthcare</p>
+                </div>
+                <div class="floating-card card-2">
+                    <span>20+</span>
+                    <p>Trainings Conducted</p>
+                </div>
+                <div class="floating-card card-3">
+                    <span>5+</span>
+                    <p>States Covered</p>
+                </div>
+                <div class="medical-animation">❤️</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div>
+                    <p style="font-size: 1.1rem; color: #555; line-height: 1.9; margin-bottom: 2rem;">
+                        I am a dedicated healthcare professional with specialized expertise in maternal and newborn care. 
+                        With a strong foundation in nursing and continuous commitment to quality improvement, I have worked 
+                        across multiple states in India, leading transformative initiatives that have significantly reduced 
+                        maternal and infant mortality rates.
+                    </p>
+                    
+                    <div class="highlight-item">
+                        <i class="fas fa-briefcase-medical"></i>
+                        <div>
+                            <h4>Professional Focus</h4>
+                            <p>Clinical mentoring, capacity building, and quality improvement in maternal & newborn health</p>
+                        </div>
+                    </div>
+                    
+                    <div class="highlight-item">
+                        <i class="fas fa-graduation-cap"></i>
+                        <div>
+                            <h4>Current Education</h4>
+                            <p>M.Sc. Nursing (Gastroenterology) at ILBS & PGDM in Health & Family Welfare</p>
+                        </div>
+                    </div>
+                    
+                    <div class="highlight-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Location</h4>
+                            <p>New Delhi, India | Available for relocation</p>
+                        </div>
+                    </div>
+
+                    <div class="about-stats">
+                        <div class="stat">
+                            <span class="stat-number">3+</span>
+                            <span class="stat-label">Years Field Experience</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">2</span>
+                            <span class="stat-label">Master's Degrees</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">10+</span>
+                            <span class="stat-label">Certifications</span>
+                        </div>
+                    </div>
+                </div>
+                <div style="display: flex; justify-content: center; align-items: center;">
+                    <div style="font-size: 6rem;">🏥</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+        <div class="container">
+            <h2 class="section-title">Work Experience</h2>
+            <div class="experience-timeline">
+                <div class="experience-card">
+                    <div class="timeline-marker"></div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <h3>District Nursing Specialist</h3>
+                            <span class="company">India Health Action Trust (IHAT), UP</span>
+                        </div>
+                        <div class="card-meta">
+                            <div class="meta-item"><i class="fas fa-calendar-alt"></i> 06/2022 - 09/2023</div>
+                            <div class="meta-item"><i class="fas fa-map-marker-alt"></i> Uttar Pradesh</div>
+                        </div>
+                        <ul class="description-list">
+                            <li>Liaised with government officials and conducted trainings for staff nurses to enhance skills and knowledge</li>
+                            <li>Reduced MMR & NMR through targeted interventions and mentoring programs</li>
+                            <li>Supervised nurse mentors and monitored data from government portals (HMIS, UPHMIS)</li>
+                            <li>Supported quality certification initiatives including LaQshya, NQAS, and Kayakalp</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="experience-card">
+                    <div class="timeline-marker"></div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <h3>BEmONC Mentor</h3>
+                            <span class="company">CARE INDIA - Bihar</span>
+                        </div>
+                        <div class="card-meta">
+                            <div class="meta-item"><i class="fas fa-calendar-alt"></i> 11/2021 - 05/2022</div>
+                            <div class="meta-item"><i class="fas fa-map-marker-alt"></i> Bihar</div>
+                        </div>
+                        <ul class="description-list">
+                            <li>Enhanced skills of care providers (ANM & GNM staff) to reduce MMR & NMR</li>
+                            <li>Conducted clinical training on maternal and newborn care, IUCD, PPIUCD, and infection prevention</li>
+                            <li>Supervised nurse mentors and coordinated with district health officials</li>
+                            <li>Facilitated baseline data collection and quality improvement initiatives</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="experience-card">
+                    <div class="timeline-marker"></div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <h3>Nurse Mentor Supervisor (NMS)</h3>
+                            <span class="company">Christian Medical Association of India - CARE INDIA</span>
+                        </div>
+                        <div class="card-meta">
+                            <div class="meta-item"><i class="fas fa-calendar-alt"></i> 12/2019 - 10/2021</div>
+                            <div class="meta-item"><i class="fas fa-map-marker-alt"></i> Bihar</div>
+                        </div>
+                        <ul class="description-list">
+                            <li>Supervised and mentored healthcare providers in AMANAT JYOTI PROJECT</li>
+                            <li>Enhanced clinical skills of ANM & GNM staff</li>
+                            <li>Managed complicated cases and provided clinical oversight</li>
+                            <li>Supported capacity building programs across Bihar region</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+        <div class="container">
+            <h2 class="section-title">Education & Credentials</h2>
+            <div class="education-grid">
+                <div class="education-section">
+                    <h3><i class="fas fa-book"></i> Degrees</h3>
+                    <div class="degrees-list">
+                        <div class="degree-card">
+                            <div class="degree-icon">🎓</div>
+                            <div class="degree-content">
+                                <h4>PGDM - Health and Family Welfare Management (Distance)</h4>
+                                <p class="institution">National Institute of Health and Family Welfare</p>
+                                <p class="description">Ministry of Health and Family Welfare (MoHFW), New Delhi</p>
+                                <span class="period">2024-2025</span>
+                            </div>
+                        </div>
+                        <div class="degree-card">
+                            <div class="degree-icon">🎓</div>
+                            <div class="degree-content">
+                                <h4>M.Sc. Nursing (Gastroenterology)</h4>
+                                <p class="institution">Institute of Liver and Biliary Sciences (ILBS)</p>
+                                <p class="description">Deemed to be University</p>
+                                <span class="period">2023-2025</span>
+                            </div>
+                        </div>
+                        <div class="degree-card">
+                            <div class="degree-icon">🎓</div>
+                            <div class="degree-content">
+                                <h4>B.Sc. (Hons) Nursing</h4>
+                                <p class="institution">Rufaida College of Nursing</p>
+                                <p class="description">Jamia Hamdard University, New Delhi</p>
+                                <span class="period">2015-2019</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="education-section">
+                    <h3><i class="fas fa-certificate"></i> Certificates</h3>
+                    <div class="certificates-grid">
+                        <div class="certificate-card">
+                            <i class="cert-icon fas fa-award"></i>
+                            <h4>Hospital Management</h4>
+                            <p>IIPH Gandhinagar</p>
+                            <span style="font-size: 0.8rem;">2021-2022</span>
+                        </div>
+                        <div class="certificate-card">
+                            <i class="cert-icon fas fa-award"></i>
+                            <h4>Simulation Facilitator Training</h4>
+                            <p>PRONTO International</p>
+                            <span style="font-size: 0.8rem;">2020</span>
+                        </div>
+                        <div class="certificate-card">
+                            <i class="cert-icon fas fa-award"></i>
+                            <h4>SBA (Skill Birth Attendant)</h4>
+                            <p>India Health Action Trust</p>
+                        </div>
+                        <div class="certificate-card">
+                            <i class="cert-icon fas fa-award"></i>
+                            <h4>Computer Applications</h4>
+                            <p>Apex Institute, Delhi</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">Skills & Expertise</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Clinical Skills</h3>
+                    <ul class="skills-list">
+                        <li><i class="fas fa-check-circle skill-icon"></i> <span>Maternal & Newborn Care</span></li>
+                        <li><i class="fas fa-check-circle skill-icon"></i> <span>IUCD/PPIUCD Management</span></li>
+                        <li><i class="fas fa-check-circle skill-icon"></i> <span>NNR (Neonatal Resuscitation)</span></li>
+                        <li><i class="fas fa-check-circle skill-icon"></i> <span>Infection Prevention</span></li>
+                        <li><i class="fas fa-check-circle skill-icon"></i> <span>Clinical Mentoring</span></li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Professional Skills</h3>
+                    <ul class="skills-list">
+                        <li><i class="fas fa-check-circle skill-icon"></i> <span>Quality Improvement</span></li>
+                        <li><i class="fas fa-check-circle skill-icon"></i> <span>Capacity Building</span></li>
+                        <li><i class="fas fa-check-circle skill-icon"></i> <span>Staff Training</span></li>
+                        <li><i class="fas fa-check-circle skill-icon"></i> <span>Supervision</span></li>
+                        <li><i class="fas fa-check-circle skill-icon"></i> <span>Data Analysis</span></li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Research & Analysis</h3>
+                    <ul class="skills-list">
+                        <li><i class="fas fa-check-circle skill-icon"></i> <span>SPSS</span></li>
+                        <li><i class="fas fa-check-circle skill-icon"></i> <span>Quantitative Research</span></li>
+                        <li><i class="fas fa-check-circle skill-icon"></i> <span>Tool Development</span></li>
+                        <li><i class="fas fa-check-circle skill-icon"></i> <span>Data Visualization</span></li>
+                        <li><i class="fas fa-check-circle skill-icon"></i> <span>Report Writing</span></li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Technical Skills</h3>
+                    <ul class="skills-list">
+                        <li><i class="fas fa-check-circle skill-icon"></i> <span>MS Office</span></li>
+                        <li><i class="fas fa-check-circle skill-icon"></i> <span>HMIS Systems</span></li>
+                        <li><i class="fas fa-check-circle skill-icon"></i> <span>Data Management</span></li>
+                        <li><i class="fas fa-check-circle skill-icon"></i> <span>Presentation Skills</span></li>
+                        <li><i class="fas fa-check-circle skill-icon"></i> <span>Internet Technology</span></li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Soft Skills</h3>
+                    <ul class="skills-list">
+                        <li><i class="fas fa-check-circle skill-icon"></i> <span>Leadership</span></li>
+                        <li><i class="fas fa-check-circle skill-icon"></i> <span>Communication</span></li>
+                        <li><i class="fas fa-check-circle skill-icon"></i> <span>Team Management</span></li>
+                        <li><i class="fas fa-check-circle skill-icon"></i> <span>Problem Solving</span></li>
+                        <li><i class="fas fa-check-circle skill-icon"></i> <span>Adaptability</span></li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Languages</h3>
+                    <ul class="skills-list">
+                        <li><i class="fas fa-check-circle skill-icon"></i> <span>English</span></li>
+                        <li><i class="fas fa-check-circle skill-icon"></i> <span>Hindi</span></li>
+                        <li><i class="fas fa-check-circle skill-icon"></i> <span>Urdu</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section id="achievements">
+        <div class="container">
+            <h2 class="section-title">Achievements & Recognition</h2>
+            <div class="achievements-content">
+                <div class="achievements-grid">
+                    <div class="achievement-card">
+                        <i class="fas fa-trophy achievement-icon"></i>
+                        <h3>2nd Position - Research Poster</h3>
+                        <p>National Workshop 2025 at ILBS on Advanced Nursing Care</p>
+                    </div>
+                    <div class="achievement-card">
+                        <i class="fas fa-medal achievement-icon"></i>
+                        <h3>3rd Position - Hepatitis Day Skit</h3>
+                        <p>Competition at ILBS, New Delhi, 2024</p>
+                    </div>
+                    <div class="achievement-card">
+                        <i class="fas fa-award achievement-icon"></i>
+                        <h3>SNA Treasurer</h3>
+                        <p>Student Nursing Association, Rufaida College of Nursing</p>
+                    </div>
+                    <div class="achievement-card">
+                        <i class="fas fa-trophy achievement-icon"></i>
+                        <h3>Workshop Organizer</h3>
+                        <p>Organized National workshop on 'Liver Transplant 3600' at ILBS, 2025</p>
+                    </div>
+                </div>
+
+                <div class="experiences-section">
+                    <h3 class="experiences-title">Learning & Development</h3>
+                    <ul class="experiences-list">
+                        <li>Full-time internship at ILBS with 8 weeks clinical rotation at GB Pant and LNJP hospitals</li>
+                        <li>Clinical internships at HAHC Safdarjung, IHBAS, VIMHANS, community health centers</li>
+                        <li>International Nursing Conclave 2018 participant</li>
+                        <li>National Conclave 2019 on Advanced Nursing & Research</li>
+                        <li>Training on Viral Hepatitis & Liver Diseases Management</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="info-item">
+                        <i class="fas fa-phone info-icon"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+91 8448427644</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="fas fa-envelope info-icon"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>zeenatn1995@gmail.com</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt info-icon"></i>
+                        <div>
+                            <h4>Location</h4>
+                            <p>C-104, Street 9, Wazirabad Village, New Delhi 110084</p>
+                        </div>
+                    </div>
+
+                    <div class="social-links">
+                        <h4>Connect With Me</h4>
+                        <div class="social-icons">
+                            <a href="#" class="social-icon" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="social-icon" title="GitHub"><i class="fab fa-github"></i></a>
+                            <a href="#" class="social-icon" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="contact-form" onsubmit="return handleFormSubmit(event)">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required placeholder="Your name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required placeholder="your@email.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" required rows="5" placeholder="Your message here..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-stethoscope"></i>
+                        <span>Zeenat Naz</span>
+                    </div>
+                    <p>Healthcare Professional | Nursing Specialist | Quality Advocate</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#experience">Experience</a></li>
+                        <li><a href="#skills">Skills</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Professional Info</h4>
+                    <ul>
+                        <li><a href="#education">Education</a></li>
+                        <li><a href="#achievements">Achievements</a></li>
+                        <li>Specialization: Maternal & Newborn Health</li>
+                        <li>Focus: Quality Improvement</li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>📧 zeenatn1995@gmail.com</li>
+                        <li>📱 +91 8448427644</li>
+                        <li>📍 New Delhi, India</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-divider"></div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 Zeenat Naz. All rights reserved.</p>
+                <p>Designed with ❤️ for Healthcare Excellence</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            alert(`Thank you ${name}! Your message has been received. I will get back to you soon at ${email}`);
+            
+            document.getElementById('name').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('message').value = '';
+            
+            return false;
+        }
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
